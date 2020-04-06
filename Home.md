@@ -1,2 +1,3 @@
 Welcome to the chanser wiki!
-[FAQ]
+
+[[FAQ]]
