@@ -42,3 +42,9 @@ with
 
       Float_t _cutP=THIS_FLT_MAX;
       Float_t _cutDtime=THIS_FLT_MAX;
+
+You should also edit the print statement to give a meaningful summary of your cut so the final state class can give a full report of its algorithms
+
+       void Print(Option_t* option = "")const final{
+         std::cout<<"\t\t"<<ClassName()<<" with cut momentum "<<_cutP<<" and deltaTime "<<_cutDtime<<std::endl;
+       }
