@@ -37,7 +37,7 @@ And define the FillData function,
  
 This class will now be compiled and loaded when you run chanser_root. The source code will be saved in the configured root file and automatically loaded for running with chanser_proof.
 
-To use it with a ParticleCutAction,
+To use it with a ParticleDataManager,
 
     /////Make particle trees first in case want to add cut flags
     ParticleDataManager pdm{"particle",1}; //1 means append FinalState output data to this ntuple, replace with 0 if you do not need this
