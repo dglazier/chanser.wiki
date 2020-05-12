@@ -10,3 +10,9 @@ The class .h and .cpp files should now be in $CHANSER_CLASSES
 
       ls $CHANSER_CLASSES
       LoadMyClasses.C  MyParticleCut.cpp  MyParticleCut.h
+
+The file LoadMyClasses.C is generated automatically the first time you make a class. And is used to compile and load your class at run time with the line,
+
+      Loader::Compile("$CHANSER_CLASSES/MyParticleCut.cpp");
+
+You can now edit MyParticleCut.h 
