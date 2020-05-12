@@ -15,20 +15,22 @@ The file LoadMyClasses.C is generated automatically the first time you make a cl
 
       Loader::Compile("$CHANSER_CLASSES/MyParticleCut.cpp");
 
-You can now edit MyParticleCut.h  to define your own cut. The principle is you are given a clas12root region_particle in the ParticleCut function and you can access any of the DST data for that particle from this and so base your cut on any amount of particle detector information.
-Here I will make a cut based on DeltaTime and particle momentum,
+You can now edit MyParticleCut.h  to define your own cut. The principle is you can access a clas12root region_particle in the ParticleCut function and you can access any of the DST data for that particle from this and so base your cut on any amount of particle detector information.
+Here I will make a cut based on DeltaTime and particle momentum from the CLAS12Particle class,
 
-      Bool_t ParticleCut(const BaseParticle* part) const noexcept override{
-        auto c12p = static_cast<const CLAS12Particle*>(part);
-        return (c12p->getP() <_cutP) && (TMath::Abs(c12->DeltaTime())<_cutDtime) ?  kTRUE :  kFALSE;
+      Bool_t ParticleCut(const chanser::BaseParticle* part) const noexcept override{
+        auto p = static_cast<const chanser::CLAS12Particle*>(part);
+        //auto c12=p->CLAS12(); //if you require other DST data
+        return (p->P4().P() <_cutP) && (TMath::Abs(p->DeltaTime())<_cutDtime) ?  kTRUE :  kFALSE;
       }
 Note you do not have to make the return statement all on one line, you can take several lines of code to define your cut if required. the LOGIC ? kTRUE : kFALSE part means kTRUE is returned if LOGIC is true, and kFALSE if not.
+Note if I include auto _c12=p->CLAS12(); _then I can use c12 to access DST data, e.g._ c12->cal(PCAL)->getEnergy();_
 
 By default the skeleton code only provides 1 cut variable, but you can add as many as you want through the constructor, adding each as a data member of the class
 
 i.e. default looks like 
 
-        MyParticleCut(Float_t cut=FLT_MAX){_cutVal=cut;}
+        MyParticleCut(Float_t cut){_cutVal=cut;}
 
 For my momentum+DeltaTime cut I change it to
        
