@@ -11,7 +11,7 @@ The class .h and .cpp files should now be in $CHANSER_CLASSES
       ls $CHANSER_CLASSES
       LoadMyClasses.C  MyParticleOutEvent.cpp  MyParticleOutEvent.h
 
-The file LoadMyClasses.C is generated automatically the first time you make a class. Ans is used to compile and load your class at run time with the line,
+The file LoadMyClasses.C is generated automatically the first time you make a class. And is used to compile and load your class at run time with the line,
 
       Loader::Compile("$CHANSER_CLASSES/MyParticleOutEvent.cpp");
 
