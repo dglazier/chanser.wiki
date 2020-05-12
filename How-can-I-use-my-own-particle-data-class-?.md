@@ -4,6 +4,8 @@ Use chanser_skeleton to make template class code, this code will inherit from CL
 
       chanser_skeleton CreateClassParticleData.C name=MyParticleOutEvent
 
+(Please choose something more meaningful than MyPArticleOutEvent, this is just for example.)
+
 The class .h and .cpp files should now be in $CHANSER_CLASSES
 
       ls $CHANSER_CLASSES
