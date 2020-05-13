@@ -53,8 +53,10 @@ You should also edit the print statement to give a meaningful summary of your cu
 
 To use it with a ParticleCutsManager,
 
-      ParticleCutsManager pcm{"DeltaTimeCuts",1};
+      ParticleCutsManager pcm{"DeltaTimeCuts",1}; //1 means will actually apply this cut to data
       pcm.AddParticleCut("e-",new MyParticleCut(12,1));//just apply my cut to electrons
       DeltaTimeCut* dtc=new DeltaTimeCut(2); //Apply a Delta Time cut of 2ns
       pcm.SetDefaultCut(dtc);
       FS->RegisterPostTopoAction(pcm);
+
+Note if pcm{"DeltaTimeCuts",1} has 0 instead of a 1 then the cut is not applied to the data, but it is just added to the final output tree.
