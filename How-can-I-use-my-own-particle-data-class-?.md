@@ -41,6 +41,6 @@ To use it with a ParticleDataManager,
 
     /////Make particle trees first in case want to add cut flags
     ParticleDataManager pdm{"particle",1}; //1 means append FinalState output data to this ntuple, replace with 0 if you do not need this
-    pdm.SetParticleOut(new MyParticleData);
+    pdm.SetParticleOut(new MyParticleOutEvent);
     FS->RegisterPostKinAction(pdm);
 
