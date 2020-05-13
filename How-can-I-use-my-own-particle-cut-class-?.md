@@ -50,3 +50,11 @@ You should also edit the print statement to give a meaningful summary of your cu
        void Print(Option_t* option = "")const final{
          std::cout<<"\t\t"<<ClassName()<<" with cut momentum "<<_cutP<<" and deltaTime "<<_cutDtime<<std::endl;
        }
+
+To use it with a ParticleCutsManager,
+
+      ParticleCutsManager pcm{"DeltaTimeCuts",1};
+      pcm.AddParticleCut("e-",new MyParticleCut(12,1));//just apply my cut to electrons
+      DeltaTimeCut* dtc=new DeltaTimeCut(2); //Apply a Delta Time cut of 2ns
+      pcm.SetDefaultCut(dtc);
+      FS->RegisterPostTopoAction(pcm);
