@@ -2,4 +2,6 @@
 
 [[How can I use FT based Pid when filtering data events ?]]
 
+[[How to reject events which have too may particles ?]]
+
 [[ACTIONS]]
