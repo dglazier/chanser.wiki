@@ -5,3 +5,5 @@ chanser provides an additional layer to simplify the steering of TMVA and includ
 Machine learning has helped popularise python and Jupyter notebooks and so chanser is configured via pyROOT to run in python. This actually applies to all chanser analysis not just chanser_mva.
 
 Please see the chanser interpretation of the TMVA tutorials [[TMVAClassifier]] and [[TMVAClassifierApplication]] in $CHANSER/tutorials/tmva
+
+## Including a TMVA classifer (or two) in your chanser analysis workflow ##
