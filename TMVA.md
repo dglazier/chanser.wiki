@@ -6,4 +6,10 @@ Machine learning has helped popularise python and Jupyter notebooks and so chans
 
 Please see the chanser interpretation of the TMVA tutorials [[TMVAClassifier]] and [[TMVAClassifierApplication]] in $CHANSER/tutorials/tmva
 
-## Including a TMVA classifer (or two) in your chanser analysis workflow ##
+## Including a TMVA classifier (or two) in your chanser analysis workflow ##
+
+To include a classifier we must first choose one or some, train them, then include as a MVASignalIDAction
+
+The darkest art of machine learning is the middle part and you will need to work out what you are going to train your classifier with, i.e. how to get a sample of signal events and background events. Here we will outline some possibilities, but great care must be taken with each and it is ultimately the analysers own responsibility to make sure what they are doing is sensible and works in the way they expect.
+
+ 
