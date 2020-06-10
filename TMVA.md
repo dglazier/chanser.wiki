@@ -17,3 +17,18 @@ The darkest art of machine learning is the middle part (in principle ROOT/chanse
 The basic point of a MVA classifier is to take many input variables and produce a single output. In the case of signal identification this output will reflect the probability of having a signal or background event. In our analysis we can then cut on this output to reject or accept an event as signal.
 
 The input variables use will in general be related to particle tracks, for example, times, energy deposits, Cherenkov photons,... . These can be accessed from the DST banks via the clas12root region_particles. To select which track variables we wish to use we create particle data classes, see the [section on particle data](How-can-I-use-my-own-particle-data-class-%3F) for more details.
+
+We then run our chanser final state with the desired particle data to produce output trees which can be used for training.
+
+Once training has been completed we can load the classifiers into a MVASignalIDAction and re-run the data. The MVASignalIDAction just needs the same particle data classes which were used to produce the training data, the name of the output training directory and the name of the particular classifier you would like to use. You may use multiple classifiers in your analysis by creating multiple MVASignalIDActions . This looks like 
+
+    MVASignalIDAction mva_mlp{"mva1","MLP","Electron:Proton:Pip:Pim"};
+    mva_mlp.SetParticleOut(new MyParticleOutEvent);
+    mva_mlp.SetParticleOut("e-",new MVA_El_Data);
+    FS->RegisterPostTopoAction(mva_mlp);
+ 
+    MVASignalIDAction mva_bdt;
+    mva_bdt.AddTopology("mva1","BDT","Electron:Proton:Pip:Pim");
+    mva_bdt.SetParticleOut(new MyParticleOutEvent);
+    mva_bdt.SetParticleOut("e-",new MVA_El_Data);
+    FS->RegisterPostTopoAction(mva_bdt);
