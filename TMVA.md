@@ -10,6 +10,6 @@ Please see the chanser interpretation of the TMVA tutorials [[TMVAClassifier]] a
 
 To include a classifier we must first choose one or some, train them, then include as a MVASignalIDAction
 
-The darkest art of machine learning is the middle part and you will need to work out what you are going to train your classifier with, i.e. how to get a sample of signal events and background events. Here we will outline some possibilities, but great care must be taken with each and it is ultimately the analysers own responsibility to make sure what they are doing is sensible and works in the way they expect.
+The darkest art of machine learning is the middle part (in principle ROOT/chanser_mva simplify the first and last parts) and you will need to work out what you are going to train your classifier with, i.e. how to get a sample of signal events and background events. Here we will outline some possibilities, but great care must be taken with each and it is ultimately the analysers own responsibility to make sure what they are doing is sensible and works in the way they expect.
 
  
