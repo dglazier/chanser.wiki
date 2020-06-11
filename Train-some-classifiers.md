@@ -32,25 +32,25 @@ And similar for background, now I select events outwith the exclusive peak (but 
 
 Now we create our signalID training interface and give it a name, in case we try changing signal/background cuts above we can just give different names here then use them all in the same data processing by adding as different actions. The name string will be appended to the output directory, this (OutDir + name) must be specified when using MVASignalIDAction
 
-    auto train = TrainSignalID("mva2"); //
+      auto train = TrainSignalID("mva2"); //
 
 Give an output directory destination. Note the name in the cell above will also be added for this instance of the training.
   
-    train.SetOutDir("");
+      train.SetOutDir("");
 
 Set any branches in the tree that you which to ignore in the training. At this point we want to make sure we just have particle data branches left in the tree and remove everything else if we did not do so when filtering events.
 
-    train.IgnoreBranches("Pi2MissMass2:DTCuts2:EBCuts:Topo:NPerm:ElectronRegion");
+      train.IgnoreBranches("Pi2MissMass2:DTCuts2:EBCuts:Topo:NPerm:ElectronRegion");
 
 Provide the trees we got from the ROOT file above, note as they are FiledTrees I must use the .Tree() function.
  
-   train.AddSignalTree(signal->Tree());
-   train.AddBackgroundTree(background->Tree());
+     train.AddSignalTree(signal->Tree());
+     train.AddBackgroundTree(background->Tree());
 
 Set how many events you would like to use from each for testing and training
 
-   train.SetNTrainTest(10000,10000);
-   train.PrepareTrees();
+     train.SetNTrainTest(10000,10000);
+     train.PrepareTrees();
 
 Now I must decide which classifiers to use and how they should be configured. You will need to read further into TMVA to understand this....
 
