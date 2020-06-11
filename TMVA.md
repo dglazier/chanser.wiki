@@ -8,11 +8,13 @@ Please see the chanser interpretation of the TMVA tutorials [[TMVAClassifier]] a
 
 We will not go into any detail here on the different types of clssifier, please see TMVA resource for that and we will assume you know which you would like to use.
 
-## Including a TMVA classifier (or two) in your chanser analysis workflow ##
+## Training a TMVA classifier (or two)  ##
 
 To include a classifier we must first choose one or some, train them, then include as a MVASignalIDAction
 
 The darkest art of machine learning is the middle part (in principle ROOT/chanser_mva simplify the first and last parts) and you will need to work out what you are going to train your classifier with, i.e. how to get a sample of signal events and background events. Here we will outline some possibilities, but great care must be taken with each and it is ultimately the analysers own responsibility to make sure what they are doing is sensible and works in the way they expect.
+
+## Including a TMVA classifier (or two) in your chanser analysis workflow ##
 
 The basic point of a MVA classifier is to take many input variables and produce a single output. In the case of signal identification this output will reflect the probability of having a signal or background event. In our analysis we can then cut on this output to reject or accept an event as signal.
 
@@ -23,13 +25,13 @@ We then run our chanser final state with the desired particle data to produce ou
 Once training has been completed we can load the classifiers into a MVASignalIDAction and re-run the data. The MVASignalIDAction just needs the same particle data classes which were used to produce the training data, the name of the output training directory and the name of the particular classifier you would like to use. You may use multiple classifiers in your analysis by creating multiple MVASignalIDActions . This looks like 
 
     MVASignalIDAction mva_mlp{"mva1","MLP","Electron:Proton:Pip:Pim"};
-    mva_mlp.SetParticleOut(new MyParticleOutEvent);
-    mva_mlp.SetParticleOut("e-",new MVA_El_Data);
+    mva_mlp.SetParticleOut(new MyParticleOutEvent); //default
+    mva_mlp.SetParticleOut("e-",new MVA_El_Data); //just for electrons
     FS->RegisterPostTopoAction(mva_mlp);
- 
-    MVASignalIDAction mva_bdt;
-    mva_bdt.AddTopology("mva1","BDT","Electron:Proton:Pip:Pim");
-    mva_bdt.SetParticleOut(new MyParticleOutEvent);
-    mva_bdt.SetParticleOut("e-",new MVA_El_Data);
-    FS->RegisterPostTopoAction(mva_bdt);
 
+
+The resulting workflow,
+
+[[Create Training Data]]
+[[Train some classifiers]]
+[[Run FinalState analysis with TMVA classifier]]
