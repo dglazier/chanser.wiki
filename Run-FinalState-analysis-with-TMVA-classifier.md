@@ -78,3 +78,8 @@ The rest of the code is
   
     fsm.ProcessAll();
   
+
+
+And now I can plot my BDT response versus variables for find a good cut value for cleaning up my data,
+
+[[images/MissMass2VBDT.gif]]
