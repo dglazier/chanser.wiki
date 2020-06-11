@@ -73,6 +73,13 @@ Now I can process data using a seperate script or using chanser_proof (see main 
 
 Here I just show how it looks for the former ROOT script which can actually just be added to the end of CreateTrainingData.C
 
-  HipoData hdata;
-  hdata.SetFile("/work/jlab/clas12data/pass1_test/skim8_005051.hipo");
- 
+     HipoData hdata;
+     hdata.SetFile("/path/to/my.hipo");
+     FinalStateManager fsm;
+     fsm.SetBaseOutDir("/work/dump/mvatraining"); //where the training data will go
+     fsm.LoadData(&hdata);
+     fsm.LoadFinalState("Pi2",
+	   	     "Pi2_Training.root");//from WriteToFile line
+
+  
+    fsm.ProcessAll();
