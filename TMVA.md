@@ -33,5 +33,7 @@ Once training has been completed we can load the classifiers into a MVASignalIDA
 The resulting workflow,
 
 [[Create Training Data]]
+
 [[Train some classifiers]]
+
 [[Run FinalState analysis with TMVA classifier]]
