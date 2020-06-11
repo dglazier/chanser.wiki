@@ -68,3 +68,4 @@ Now run trhe training a show the response distributions and ROC curve.
     train.DrawROCCurve();
     train.DrawResponses();
   
+[[images/BDTResponse.gif]]
