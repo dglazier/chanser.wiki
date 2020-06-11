@@ -52,7 +52,7 @@ I am going to flag some loose cuts for the data. The actual output will therefor
     FS->RegisterPostTopoAction(pcm2);
 
 
-I am also going to use a StartTime algorithm based on the e- candidate rather than just the EB Start time, This allows us to analyse events which may have reconstructed more than one electron. See 
+I am also going to use a StartTime algorithm based on the e- candidate rather than just the EB Start time, This allows us to analyse events which may have reconstructed more than one electron. See [the wiki on start times](https://github.com/dglazier/chanser/wiki/How-to-use-different-start-times-%3F)
 
     StartTimeAction st("StartTime",new C12StartTimeFromParticle("Electron"));
     FS->RegisterPreTopoAction(st);  //PRETOPO
