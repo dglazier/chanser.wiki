@@ -14,6 +14,8 @@ Create my FinalState class object and select the Electron:Proton:Pip:Pim topolog
     auto FS = Pi2::Make("NONE","ALL");
     FS->AddTopology("Electron:Proton:Pip:Pim");
 
+Hwre the NONE flag is important. This means I am not using EventBuilder PID as I would like to use the machine learning classifier instead. Instead the code will just use the particle charge and create all possible combitorials.
+
 I do not need a seperate ROOT or hipo output for this only particle data  so I don't need the line  FS->UseOutputRootTree();
 
 New I define what variables I would like to use for the training. In principle this can be different for each particle species, but here I will just use one ParticleData class which I made following instructions for making my own ParticleData class, called MVAParticleData. In general you will want to experiment with this. In my class for example I change region from discrete values to a float as classifier training does not like discrete variables. My particle data, data members are,
@@ -35,5 +37,22 @@ Now to create these output trees I use a ParticleDataManager and register it as 
 
 Note the arguements {"particle",1} create a tree called particle and the 1 means the FinalState branches will be added. This allows me to use these to cut on to define signal and background events **but I must remember to Ignore these in the training variables**
 
-Now here I am going to use mixed sample training by cutting on exclusive events for signal, but I may have wanted to use simulated events as signal. In this case I would include the TruthMatch action class which creates a branch, Truth, which flags when the correct combitorial event has been reconstructed. See [the wiki on how to truth match](https://github.com/dglazier/chanser/wiki/How-to-truth-match-simulated-events-%3F)
+Now here I am going to use mixed sample training by cutting on exclusive events for signal, but I may have wanted to use simulated events as signal. In this case I would include the TruthMatch action class which creates a branch, Truth, which flags when the correct combitorial event has been reconstructed. See [the wiki on how to truth match](https://github.com/dglazier/chanser/wiki/How-to-truth-match-simulated-events-%3F). The code is quite simple,
 
+    EventTruthAction etra("EventTruth");
+    FS->RegisterPostKinAction(etra); //PostKin
+
+I am going to flag some loose cuts for the data. The actual output will therefore contain all combitorials and I can use this flag (will be called DTCuts2) to select signalEvents. But note that I still use the event builder e- ID in this flag to take advantage of the extra PID used for electrons. Events that do not have e- EB PID will still be written but I can remove them from the signal events.
+
+    ParticleCutsManager pcm2{"DTCuts2",0};
+    pcm2.AddParticleCut("e-",new EventBuilderCut); //Use EB for elecron ID
+    pcm2.AddParticleCut("proton",new DeltaTimeCut(5));
+    pcm2.AddParticleCut("pi+",new DeltaTimeCut(5));
+    pcm2.AddParticleCut("pi-",new DeltaTimeCut(5));
+    FS->RegisterPostTopoAction(pcm2);
+
+
+I am also going to use a StartTime algorithm based on the e- candidate rather than just the EB Start time, This allows us to analyse events which may have reconstructed more than one electron. See 
+
+    StartTimeAction st("StartTime",new C12StartTimeFromParticle("Electron"));
+    FS->RegisterPreTopoAction(st);  //PRETOPO
