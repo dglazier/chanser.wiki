@@ -41,3 +41,9 @@ A more advanced example is given in C12StartTimeFromParticle, which allows you t
       FS->RegisterPreTopoAction(st);
 
 This method also corrects for the vertex position of each particle.
+
+Note if your peaks are not quite in the correct position you can tune using
+
+     FS->SetStartTimePeak(43.9);
+
+In Create*.C
