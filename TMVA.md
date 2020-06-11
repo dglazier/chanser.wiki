@@ -30,7 +30,7 @@ Once training has been completed we can load the classifiers into a MVASignalIDA
     FS->RegisterPostTopoAction(mva_mlp);
 
 
-The resulting workflow,
+The resulting workflow is included as an example in finalstates/Pi2 (note to use the MVAParticleOutEvent you can set $CHANSER_CLASSES to $CHANSER/finalstates/Pi2/mvaClasses),
 
 [[Create Training Data]]
 
