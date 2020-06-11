@@ -18,7 +18,7 @@ The basic point of a MVA classifier is to take many input variables and produce 
 
 The input variables use will in general be related to particle tracks, for example, times, energy deposits, Cherenkov photons,... . These can be accessed from the DST banks via the clas12root region_particles. To select which track variables we wish to use we create particle data classes, see the [section on particle data](How-can-I-use-my-own-particle-data-class-%3F) for more details.
 
-We then run our chanser final state with the desired particle data to produce output trees which can be used for training.
+We then run our chanser final state with the desired particle data to produce output trees which can be used for training. **But be aware, are you using Event Builder PID for you particle iterator ? Are you applying your own ParticleCuts class when making these tree outputs ? Both things will effect the training data, so you be sure of exactly what you want to train with.**
 
 Once training has been completed we can load the classifiers into a MVASignalIDAction and re-run the data. The MVASignalIDAction just needs the same particle data classes which were used to produce the training data, the name of the output training directory and the name of the particular classifier you would like to use. You may use multiple classifiers in your analysis by creating multiple MVASignalIDActions . This looks like 
 
@@ -32,3 +32,4 @@ Once training has been completed we can load the classifiers into a MVASignalIDA
     mva_bdt.SetParticleOut(new MyParticleOutEvent);
     mva_bdt.SetParticleOut("e-",new MVA_El_Data);
     FS->RegisterPostTopoAction(mva_bdt);
+
