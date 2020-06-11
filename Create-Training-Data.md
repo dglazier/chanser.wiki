@@ -56,3 +56,23 @@ I am also going to use a StartTime algorithm based on the e- candidate rather th
 
     StartTimeAction st("StartTime",new C12StartTimeFromParticle("Electron"));
     FS->RegisterPreTopoAction(st);  //PRETOPO
+
+In case of FT e- I am going to apply an energy correction. You may or may not want to include this,
+
+    ParticleCorrectionManager pcorrm{"FTelEnergyCorrection"};
+    pcorrm.AddParticle("e-",new FTel_pol4_ECorrection());
+    FS->RegisterPreTopoAction(pcorrm); //PRETOPO
+
+Finally I am going to write this CANO to a ROOT file where it can be accessed for analysis
+
+   FS->WriteToFile("Pi2_Training.root");
+   FS->Print();
+   FS.reset();  //we are done, delete it
+
+Now I can process data using a seperate script or using chanser_proof (see main code README) if I need multiple runs worth of data.
+
+Here I just show how it looks for the former ROOT script which can actually just be added to the end of CreateTrainingData.C
+
+  HipoData hdata;
+  hdata.SetFile("/work/jlab/clas12data/pass1_test/skim8_005051.hipo");
+ 
