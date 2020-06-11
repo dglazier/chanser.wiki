@@ -62,10 +62,12 @@ Now I must decide which classifiers to use and how they should be configured. Yo
 
 At this point I could Book as many different classifiers as I like, but for calrity I just use 1 here.
 
-Now run trhe training a show the response distributions and ROC curve. 
+Now run the training a show the response distributions and ROC curve. 
   
     train.DoTraining();
     train.DrawROCCurve();
     train.DrawResponses();
   
 [[images/BDTResponse.gif]]
+
+[[images/BDTROC.gif]]
