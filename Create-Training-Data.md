@@ -35,5 +35,5 @@ Now to create these output trees I use a ParticleDataManager and register it as 
 
 Note the arguements {"particle",1} create a tree called particle and the 1 means the FinalState branches will be added. This allows me to use these to cut on to define signal and background events **but I must remember to Ignore these in the training variables**
 
-Now here I am going to use mixed sample training by cutting on exclusive events for signal, but I may have wanted to use simulated events as signal. In this case I would include the TruthMatch action class which creates a branch, Truth, which flags when the correct combitorial event has been reconstructed.
+Now here I am going to use mixed sample training by cutting on exclusive events for signal, but I may have wanted to use simulated events as signal. In this case I would include the TruthMatch action class which creates a branch, Truth, which flags when the correct combitorial event has been reconstructed. See [the wiki on how to truth match](https://github.com/dglazier/chanser/wiki/How-to-truth-match-simulated-events-%3F)
 
