@@ -11,4 +11,10 @@ Using chanser_proof you can control the clas12reader from the HipoChain,
     chain.SetReaderTags({0});
     chain.GetC12Reader()->useFTBased();
 
-If you like you can even add extra filters, which may give some speed improvement. See clas12root Ex1_CLAS12ReaderChain.C for more configurations on the clas12reader via the HipoChain.
+If you like you can even add extra filters, which may give some speed improvement. See clas12root Ex1_CLAS12ReaderChain.C for more configurations on the clas12reader via the HipoChain. Examples , 
+
+    chain.GetC12Reader()->addExactPid(11,1);    //exactly 1 electron
+    chain.GetC12Reader()->addExactPid(211,2);    //exactly 2 pi+
+    chain.GetC12Reader()->addExactPid(-211,1);    //exactly 1 pi-
+    chain.GetC12Reader()->addExactPid(22, 0); //exactly 0 gamma
+    chain.GetC12Reader()->addExactPid(2212,0); //exactly 0 proton
