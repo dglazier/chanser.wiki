@@ -8,4 +8,7 @@
 
 [[How can I use my own particle correction class ?]]
 
+[[How can I mask particles from the particle iterator, so they are not processed ?]]
+
+
 [[I get the error Error in TClass::New: cannot create object of class MyNewClass when trying to use my own Action]]
