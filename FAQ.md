@@ -4,6 +4,8 @@
 
 [[How to reject events which have too may particles ?]]
 
+[[How can I filter input hipo files for events that pass my final state cuts ?]]
+
 [[ACTIONS]]
 
 [[TMVA]]
