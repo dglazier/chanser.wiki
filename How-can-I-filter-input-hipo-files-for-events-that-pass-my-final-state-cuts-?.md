@@ -14,4 +14,6 @@ If you are running via chanser_proof and HipoProcessor then you can set an outpu
 
 In this case you will get 1 filtered.hipo file for each worker used. The worker number is appended, i.e. /work/output/dir/worker_0.0filtered.hipo. In any case multiple processors may not be helpful as this is likely to be a read/write bound process.
  
+Note you may want to consider if you need to write a ROOT tree at the same time, or just filter events. If you do not want to make a ROOT tree (it is expensive CPU wise) then you must only add FinalState Objects that have not got the line FS->UseOutputRootTree(); included in their creation.
+
 
