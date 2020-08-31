@@ -1,10 +1,10 @@
-First off, start by creating your action as usual. Once it works you can simply move the file to the $CHANSER/rga_actions directory. You might need to change the namespace of your class from your user name to `chanser` in the header (.h) file for your class.
+First off, start by creating your action as usual. Once it works you can simply move the file to the `$CHANSER/rga_actions` directory. You might need to change the namespace of your class from your user name to `chanser` in the header (.h) file for your class. If you remove your class from your `$CHANSER_CLASSES` directory, make sure to remove it from the list of classes in `LoadMyClasses.C` to avoid an error message when using chanser_root.
 
 You then need to include your class in the RgaLinkDef.h file like:
 
 `#pragma link C++ class chanser::FiducialCutPCAL_uvw+;`
 
-Finally, you need to edit the CMakeLists.txt file by adding your class to:
+Finally, you need to edit the CMakeLists.txt file by adding your class (just after/before the previous class) to:
 
 `ROOT_GENERATE_DICTIONARY(G__${CHANZER} FiducialCutPCAL_uvw.h LINKDEF RgaLinkDef.h)`
 
@@ -12,4 +12,4 @@ and
 
 `add_library(${CHANZER} SHARED  FiducialCutPCAL_uvw.cpp  G__${CHANZER}.cxx)`
 
-You can check that your code compiles and is linked correctly by rebuilding chanser. To push your changes to the github repository you also need to be an approved collaborator. 
+You can check that your code compiles and is linked correctly by rebuilding chanser. To push your changes to the github repository you need to be an approved collaborator. 
