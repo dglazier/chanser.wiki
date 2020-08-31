@@ -1,4 +1,4 @@
-First off start by creating your action as usual. Once it works you can simply move the file to the $CHANSER/rga_actions directory. You might need to change the namespace of your class from your user name to `chanser` in the header (.h) file for your class.
+First off, start by creating your action as usual. Once it works you can simply move the file to the $CHANSER/rga_actions directory. You might need to change the namespace of your class from your user name to `chanser` in the header (.h) file for your class.
 
 You then need to include your class in the RgaLinkDef.h file like:
 
@@ -12,4 +12,4 @@ and
 
 `add_library(${CHANZER} SHARED  FiducialCutPCAL_uvw.cpp  G__${CHANZER}.cxx)`
 
-You can check that your code compiles and is linked correctly by rebuilding chanser. To push your changes to the github page you also need to be an approved collaborator. 
+You can check that your code compiles and is linked correctly by rebuilding chanser. To push your changes to the github repository you also need to be an approved collaborator. 
