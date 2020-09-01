@@ -14,4 +14,4 @@ and
 
 You can check that your code compiles and is linked correctly by rebuilding chanser. To push your changes to the github repository you need to be an approved collaborator. 
 
-Please add instructions on how to use your action and its purpose in the `rga_actions/README.md` file.
+Please add instructions on how to use your action and its purpose in the `rga_actions/README.md` file. You should also add the recommended use of your action in the `$CHANSER/macros/RGA.C` file so that it can be easily loaded along with the other recommended RGA procedures.
