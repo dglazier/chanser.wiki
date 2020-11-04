@@ -8,4 +8,7 @@ Note the parameters here are the distance between clusters for neutral,+ve and -
 
 After running histograms of the distance between clusters are output to chanser::MaskedEventParticles.root for inspections (to check the cut values (50 here) are appropriate).
 
+You can also mask photons that were radiated by electrons, and correct the electron momentum, with:
+
+       FS->MaskParticles(new MaskRadPhotons(30,0.7,1));
 
