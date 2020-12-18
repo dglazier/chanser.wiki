@@ -8,7 +8,8 @@ Note the parameters here are the distance between clusters for neutral,+ve and -
 
 After running histograms of the distance between clusters are output to chanser::MaskedEventParticles.root for inspections (to check the cut values (50 here) are appropriate).
 
-You can also mask photons that were radiated by electrons, and correct the electron momentum, with:
+You can also mask photons that were radiated by electrons and positrons, and correct the electron/positron momentum, with:
 
        FS->MaskParticles(new MaskRadPhotons(30,0.7,1));
 
+More information on this class is found [here](https://github.com/dglazier/chanser/wiki/How-can-I-apply-radiative-corrections-to-electrons-and-positrons%3F).
