@@ -6,6 +6,8 @@
 
 [[How can I filter input hipo files for events that pass my final state cuts ?]]
 
+[[How can I generate an output of simulated truth data, rather than reconstructed]]
+
 [[ACTIONS]]
 
 [[TMVA]]
