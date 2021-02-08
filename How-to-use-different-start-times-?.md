@@ -43,8 +43,7 @@ A more advanced example is given in C12StartTimeFromParticle, which allows you t
 
 This method also corrects for the vertex position of each particle.
 
-Note if your peaks are not quite in the correct position you can tune using
+A further option is to give a selection of particles and use the one with the highest momenta
 
-     FS->SetStartTimePeak(43.9);
-
-In Create*.C
+      StartTimeAction st("StartTime",new C12StartTimeFromHighMomentum("Electron:Pip:Pim"));
+      FS->RegisterPreTopoAction(st);
