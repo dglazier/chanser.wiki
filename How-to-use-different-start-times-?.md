@@ -1,8 +1,3 @@
-Warning, FT e- have there time offset due to no vertex information. A way round this is to give the FT e- the vertex of a charged particle in the FD, or even the average of particles from the FD. This can be set at the start of your Topo function,
-
-      if(_electron.CLAS12()->getRegion()==1000){
-    	_electron.SetVertex(_pim.Vertex());
-      } 
 
 Different methods for defining the event start time may be used. This is done by loading a StartTimeAction to PreTopoActions when configuring the FinalState object.
 
